@@ -1,5 +1,6 @@
 package com.crazybytes.accounts.controller;
 
+import com.crazybytes.accounts.dto.AccountsContactInfoDto;
 import com.crazybytes.accounts.dto.CustomerDto;
 import com.crazybytes.accounts.dto.ErrorResponseDto;
 import com.crazybytes.accounts.dto.ResponseDto;
@@ -12,7 +13,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
-import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +26,7 @@ import static com.crazybytes.accounts.constants.AccountsConstant.*;
 
 @RestController
 @RequestMapping(value = "/api", produces = MediaType.APPLICATION_JSON_VALUE)
-@AllArgsConstructor
+//@AllArgsConstructor
 @Validated
 @Tag(
         name = "Accounts",
@@ -31,7 +34,19 @@ import static com.crazybytes.accounts.constants.AccountsConstant.*;
 )
 public class AccountsController {
 
-    private IAccountService accountService;
+    private final IAccountService accountService;
+    private final Environment environment;
+    private final AccountsContactInfoDto accountsContactInfoDto;
+
+    @Value("${build.version}")
+    private String buildVersion;
+
+
+    public AccountsController(IAccountService accountService, Environment environment, AccountsContactInfoDto accountsContactInfoDto) {
+        this.accountService = accountService;
+        this.environment = environment;
+        this.accountsContactInfoDto = accountsContactInfoDto;
+    }
 
     @PostMapping("/create")
     @Operation(
@@ -156,5 +171,20 @@ public class AccountsController {
                     .status(HttpStatus.EXPECTATION_FAILED)
                     .body(new ResponseDto(STATUS_417, MESSAGE_417_DELETE));
         }
+    }
+
+    @GetMapping("/build-info")
+    public ResponseEntity<String> getBuildVersion() {
+        return ResponseEntity.ok(buildVersion);
+    }
+
+    @GetMapping("/java-version")
+    public ResponseEntity<String> getJavaVersion() {
+        return ResponseEntity.ok(environment.getProperty("JAVA_HOME"));
+    }
+
+    @GetMapping("/contact-info")
+    public ResponseEntity<AccountsContactInfoDto> getContactInfo() {
+        return ResponseEntity.ok(accountsContactInfoDto);
     }
 }

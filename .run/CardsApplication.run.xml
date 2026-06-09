@@ -1,0 +1,21 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="CardsApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <envs>
+      <env name="SPRING_PROFILES_ACTIVE" value="prod" />
+      <env name="BUILD_VERSION" value="1.4" />
+    </envs>
+    <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+    <module name="cards" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=prod --build.version=1.6" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.crazybytes.cards.CardsApplication" />
+    <option name="VM_PARAMETERS" value="-Dspring.profiles.active=prod -Dbuild.version=1.1" />
+    <extension name="software.aws.toolkits.jetbrains.core.execution.JavaAwsConnectionExtension">
+      <option name="credential" />
+      <option name="region" />
+      <option name="useCurrentConnection" value="false" />
+    </extension>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
