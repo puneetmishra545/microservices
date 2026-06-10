@@ -6,7 +6,7 @@
     </envs>
     <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
     <module name="accounts" />
-    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=prod --build.version=1.8" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=prod --build.version=1.5" />
     <option name="SPRING_BOOT_MAIN_CLASS" value="com.crazybytes.accounts.AccountsApplication" />
     <option name="VM_PARAMETERS" value="-Dspring.profiles.active=prod -Dbuild.version=1.5" />
     <extension name="software.aws.toolkits.jetbrains.core.execution.JavaAwsConnectionExtension">
